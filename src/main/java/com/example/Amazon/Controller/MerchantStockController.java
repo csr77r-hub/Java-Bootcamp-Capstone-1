@@ -34,7 +34,7 @@ public class MerchantStockController {
         if(added){
             return ResponseEntity.status(200).body(new ApiResponse("Merchant Stock added"));
         }
-        return ResponseEntity.status(400).body(new ApiResponse("Merchant Stock ID already exists"));
+        return ResponseEntity.status(400).body(new ApiResponse("Merchant Stock ID already exists or Product or Merchant not found or duplicate stock"));
     }
 
     @PutMapping("/update/{id}")
@@ -49,7 +49,7 @@ public class MerchantStockController {
         if (update) {
             return ResponseEntity.status(200).body(new ApiResponse("Merchant Stock updated"));
         }
-        return ResponseEntity.status(400).body(new ApiResponse("Not Found"));
+        return ResponseEntity.status(400).body(new ApiResponse("Merchant Stock or Product or Merchant not found or duplicate stock"));
     }
 
     @DeleteMapping("/delete/{id}")
@@ -60,5 +60,14 @@ public class MerchantStockController {
             return ResponseEntity.status(200).body(new ApiResponse("Merchant Stock deleted"));
         }
         return ResponseEntity.status(400).body(new ApiResponse("Not Found"));
+    }
+
+    @PutMapping("/increaseStock/{productId}/{merchantId}/{amount}")
+    public ResponseEntity<?> increasingStockOfExistingProduct(@PathVariable String productId, @PathVariable String merchantId, @PathVariable int amount){
+        boolean increaseStock=merchantStockService.increasingStockOfExistingProduct(productId, merchantId, amount);
+
+        if(increaseStock){
+            return ResponseEntity.status(200).body(new ApiResponse("Stock increased successfully"));
+        }return ResponseEntity.status(400).body(new ApiResponse("Product not found or Merchant not found or Stock not found or Invalid amount"));
     }
 }

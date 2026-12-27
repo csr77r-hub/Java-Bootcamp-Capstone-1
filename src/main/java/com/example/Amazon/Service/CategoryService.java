@@ -42,4 +42,12 @@ public class CategoryService {
         }
         return false;
     }
+
+    public boolean checkCategoryById(String id){
+        for(int i=0;i<categories.size();i++){
+            if(categories.get(i).getId().equals(id)){
+                return true;
+            }
+        }return false;
+    }
 }

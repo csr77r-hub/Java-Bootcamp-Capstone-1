@@ -1,11 +1,14 @@
 package com.example.Amazon.Service;
 
 import com.example.Amazon.Model.Product;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 
 @Service
+@RequiredArgsConstructor
 public class ProductService {
+    private final CategoryService categoryService;
     ArrayList<Product> products =new ArrayList<>();
 
     public ArrayList<Product> getProduct() {
@@ -13,8 +16,11 @@ public class ProductService {
     }
 
     public boolean addProduct(Product product) {
+        if (!categoryService.checkCategoryById(product.getCategoryId())) {
+            return false;
+        }
         for (int i = 0; i < products.size(); i++) {
-            if(products.get(i).getId().equals(product.getId())){
+            if (products.get(i).getId().equals(product.getId())) {
                 return false;
             }
         }
@@ -23,6 +29,9 @@ public class ProductService {
     }
 
     public boolean updateProduct(String id, Product product) {
+        if (!categoryService.checkCategoryById(product.getCategoryId())) {
+            return false;
+        }
         for (int i = 0; i < products.size(); i++) {
             if (products.get(i).getId().equals(id)) {
                 product.setId(id);
@@ -41,6 +50,22 @@ public class ProductService {
             }
         }
         return false;
+    }
+
+    public boolean checkProductById(String id){
+        for(int i=0;i<products.size();i++){
+            if(products.get(i).getId().equals(id)){
+                return true;
+            }
+        }return false;
+    }
+
+    public Product getProductById(String id){
+        for(int i=0;i<products.size();i++){
+            if(products.get(i).getId().equals(id)){
+                return products.get(i);
+            }
+        }return null;
     }
 }
 
