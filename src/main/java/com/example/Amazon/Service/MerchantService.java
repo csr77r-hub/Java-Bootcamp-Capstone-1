@@ -42,4 +42,12 @@ public class MerchantService {
         }
         return false;
     }
+
+    public boolean checkMerchantById(String id){
+        for(int i=0;i<merchants.size();i++){
+            if(merchants.get(i).getId().equals(id)){
+                return true;
+            }
+        }return false;
+    }
 }

@@ -33,7 +33,7 @@ public class ProductController {
         if(added){
             return ResponseEntity.status(200).body(new ApiResponse("Product added"));
         }
-        return ResponseEntity.status(400).body(new ApiResponse("Product ID already exists"));
+        return ResponseEntity.status(400).body(new ApiResponse("Product ID already exists or Category id not found"));
     }
 
     @PutMapping("/update/{id}")
@@ -47,7 +47,7 @@ public class ProductController {
         if (update) {
             return ResponseEntity.status(200).body(new ApiResponse("Product updated"));
         }
-        return ResponseEntity.status(400).body(new ApiResponse("Not Found"));
+        return ResponseEntity.status(400).body(new ApiResponse("Product or Category id not found"));
     }
 
     @DeleteMapping("/delete/{id}")

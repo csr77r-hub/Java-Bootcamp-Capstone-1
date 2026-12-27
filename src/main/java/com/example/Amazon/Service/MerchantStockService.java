@@ -1,12 +1,17 @@
 package com.example.Amazon.Service;
 
 import com.example.Amazon.Model.MerchantStock;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 
 @Service
+@RequiredArgsConstructor
 public class MerchantStockService {
+    private final ProductService productService;
+    private final MerchantService merchantService;
+
     ArrayList<MerchantStock> merchantStocks=new ArrayList<>();
 
     public ArrayList<MerchantStock> getMerchantStock() {
@@ -14,8 +19,17 @@ public class MerchantStockService {
     }
 
     public boolean addMerchantStock(MerchantStock merchantStock) {
+        if(!productService.checkProductById(merchantStock.getProductId())){
+            return false;
+        }
+        if(!merchantService.checkMerchantById(merchantStock.getMerchantId())){
+            return false;
+        }
         for (int i = 0; i < merchantStocks.size(); i++) {
             if(merchantStocks.get(i).getId().equals(merchantStock.getId())){
+                return false;
+            }
+            if(merchantStocks.get(i).getProductId().equals(merchantStock.getProductId())&&merchantStocks.get(i).getMerchantId().equals(merchantStock.getMerchantId())){
                 return false;
             }
         }
@@ -24,6 +38,17 @@ public class MerchantStockService {
     }
 
     public boolean updateMerchantStock(String id, MerchantStock merchantStock) {
+        if(!productService.checkProductById(merchantStock.getProductId())){
+            return false;
+        }
+        if(!merchantService.checkMerchantById(merchantStock.getMerchantId())){
+            return false;
+        }
+        for(int i=0;i<merchantStocks.size();i++){
+            if (!merchantStocks.get(i).getId().equals(id) && merchantStocks.get(i).getProductId().equals(merchantStock.getProductId()) && merchantStocks.get(i).getMerchantId().equals(merchantStock.getMerchantId())) {
+                return false;
+            }
+        }
         for (int i = 0; i < merchantStocks.size(); i++) {
             if (merchantStocks.get(i).getId().equals(id)) {
                 merchantStock.setId(id);
@@ -42,5 +67,26 @@ public class MerchantStockService {
             }
         }
         return false;
+    }
+
+    /* I added this to increase the stock quantity of a product at a specific seller after checking that the product
+    and the seller exist and the added quantity is more than zero. */
+    public boolean increasingStockOfExistingProduct(String productId, String merchantId, int amount) {
+        if (!(amount > 0)) {
+            return false;
+        }
+        if(!productService.checkProductById(productId)){
+            return false;
+        }
+        if(!merchantService.checkMerchantById(merchantId)){
+            return false;
+        }
+        for (int i = 0; i < merchantStocks.size(); i++) {
+            if (merchantStocks.get(i).getProductId().equals(productId)
+                    &&merchantStocks.get(i).getMerchantId().equals(merchantId)) {
+                merchantStocks.get(i).setStock(merchantStocks.get(i).getStock()+amount);
+                return true;
+            }
+        }return false;
     }
 }
