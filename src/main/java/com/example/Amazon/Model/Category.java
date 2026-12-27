@@ -15,4 +15,5 @@ public class Category {
     @NotEmpty(message = "Name must not be empty")
     @Size(min = 3,message = "Name must be more than 3 letter")
     private String name;
+
 }
