@@ -58,4 +58,13 @@ public class UserController {
         }
         return ResponseEntity.status(400).body(new ApiResponse("Not Found"));
     }
+
+    @PutMapping("/buyProduct/{userId}/{productId}/{merchantId}")
+    public ResponseEntity<?> buyProduct(@PathVariable String userId,@PathVariable String productId,@PathVariable String merchantId){
+        boolean buyProduct=userService.buyProduct(userId, productId, merchantId);
+
+        if(buyProduct){
+            return ResponseEntity.status(200).body(new ApiResponse("Product purchased successfully"));
+        }return ResponseEntity.status(400).body(new ApiResponse("User not found or Product not found or Merchant not found or insufficient stock or balance"));
+    }
 }

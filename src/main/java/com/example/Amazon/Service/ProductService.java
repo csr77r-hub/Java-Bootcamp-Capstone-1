@@ -59,5 +59,13 @@ public class ProductService {
             }
         }return false;
     }
+
+    public Product getProductById(String id){
+        for(int i=0;i<products.size();i++){
+            if(products.get(i).getId().equals(id)){
+                return products.get(i);
+            }
+        }return null;
+    }
 }
 

@@ -89,4 +89,12 @@ public class MerchantStockService {
             }
         }return false;
     }
+
+    public MerchantStock getStockByProductAndMerchant(String productId, String merchantId){
+        for(int i=0;i<merchantStocks.size();i++){
+            if(merchantStocks.get(i).getProductId().equals(productId) && merchantStocks.get(i).getMerchantId().equals(merchantId)){
+                return merchantStocks.get(i);
+            }
+        }return null;
+    }
 }
