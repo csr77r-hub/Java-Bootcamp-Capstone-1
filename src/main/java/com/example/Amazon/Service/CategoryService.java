@@ -2,11 +2,12 @@ package com.example.Amazon.Service;
 
 import com.example.Amazon.Model.Category;
 import org.springframework.stereotype.Service;
+
 import java.util.ArrayList;
 
 @Service
 public class CategoryService {
-    ArrayList<Category> categories=new ArrayList<>();
+    ArrayList<Category> categories = new ArrayList<>();
 
     public ArrayList<Category> getCategory() {
         return categories;
@@ -14,7 +15,7 @@ public class CategoryService {
 
     public boolean addCategory(Category category) {
         for (int i = 0; i < categories.size(); i++) {
-            if(categories.get(i).getId().equals(category.getId())){
+            if (categories.get(i).getId().equals(category.getId())) {
                 return false;
             }
         }
@@ -43,11 +44,12 @@ public class CategoryService {
         return false;
     }
 
-    public boolean checkCategoryById(String id){
-        for(int i=0;i<categories.size();i++){
-            if(categories.get(i).getId().equals(id)){
+    public boolean checkCategoryById(String id) {
+        for (int i = 0; i < categories.size(); i++) {
+            if (categories.get(i).getId().equals(id)) {
                 return true;
             }
-        }return false;
+        }
+        return false;
     }
 }

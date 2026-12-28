@@ -20,7 +20,7 @@ public class MerchantStock {
     private String merchantId;
 
     @NotNull(message = "Stock must not be empty")
-    @Min(value = 10,message = "Stock must be more than 10")
-    private int stock;
+    @Min(value = 0,message = "Stock must not be negative")
+    private Integer stock;
 
 }
