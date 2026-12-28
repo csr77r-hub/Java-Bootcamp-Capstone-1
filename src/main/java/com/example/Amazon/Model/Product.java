@@ -20,9 +20,11 @@ public class Product {
 
     @NotNull(message = "Price must not be empty")
     @Positive(message = "Price must be positive number")
-    private double price;
+    private Double price;
 
     @NotEmpty(message = "CategoryId must not be empty")
     private String categoryId;
+
+    private boolean discountApplied=false;
 
 }

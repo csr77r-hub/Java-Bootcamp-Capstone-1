@@ -2,11 +2,12 @@ package com.example.Amazon.Service;
 
 import com.example.Amazon.Model.Merchant;
 import org.springframework.stereotype.Service;
+
 import java.util.ArrayList;
 
 @Service
 public class MerchantService {
-    ArrayList<Merchant> merchants=new ArrayList<>();
+    ArrayList<Merchant> merchants = new ArrayList<>();
 
     public ArrayList<Merchant> getMerchant() {
         return merchants;
@@ -14,7 +15,7 @@ public class MerchantService {
 
     public boolean addMerchant(Merchant merchant) {
         for (int i = 0; i < merchants.size(); i++) {
-            if(merchants.get(i).getId().equals(merchant.getId())){
+            if (merchants.get(i).getId().equals(merchant.getId())) {
                 return false;
             }
         }
@@ -43,11 +44,13 @@ public class MerchantService {
         return false;
     }
 
-    public boolean checkMerchantById(String id){
-        for(int i=0;i<merchants.size();i++){
-            if(merchants.get(i).getId().equals(id)){
+    public boolean checkMerchantById(String id) {
+        for (int i = 0; i < merchants.size(); i++) {
+            if (merchants.get(i).getId().equals(id)) {
                 return true;
             }
-        }return false;
+        }
+        return false;
     }
+
 }

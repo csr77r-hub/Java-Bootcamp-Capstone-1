@@ -32,4 +32,5 @@ public class User {
     @Positive(message = "Balance must be positive number")
     private Double balance;
 
+
 }

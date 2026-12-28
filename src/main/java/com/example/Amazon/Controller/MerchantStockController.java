@@ -2,6 +2,7 @@ package com.example.Amazon.Controller;
 
 import com.example.Amazon.Api.ApiResponse;
 import com.example.Amazon.Model.MerchantStock;
+import com.example.Amazon.Model.Product;
 import com.example.Amazon.Service.MerchantStockService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -34,7 +35,7 @@ public class MerchantStockController {
         if(added){
             return ResponseEntity.status(200).body(new ApiResponse("Merchant Stock added"));
         }
-        return ResponseEntity.status(400).body(new ApiResponse("Merchant Stock ID already exists or Product or Merchant not found or duplicate stock"));
+        return ResponseEntity.status(400).body(new ApiResponse("Merchant Stock ID already exists or Product or Merchant not found or duplicate stock or initial stock must be more than 10"));
     }
 
     @PutMapping("/update/{id}")
@@ -69,5 +70,25 @@ public class MerchantStockController {
         if(increaseStock){
             return ResponseEntity.status(200).body(new ApiResponse("Stock increased successfully"));
         }return ResponseEntity.status(400).body(new ApiResponse("Product not found or Merchant not found or Stock not found or Invalid amount"));
+    }
+
+    //Extra endpoint number 1
+    @PutMapping("/smartStockDiscount/{productId}")
+    public ResponseEntity<?> smartStockDiscount(@PathVariable String productId){
+        boolean smartStockDiscount=merchantStockService.smartStockDiscount(productId);
+
+        if(smartStockDiscount){
+            return ResponseEntity.status(200).body(new ApiResponse("Smart discount applied successfully"));
+        }return ResponseEntity.status(400).body(new ApiResponse("Product not found or insufficient stock or discount already applied"));
+    }
+
+    //Extra endpoint number 5
+    @GetMapping("/findCheapestProduct/{categoryId}")
+    public ResponseEntity<?> findCheapestProduct(@PathVariable String categoryId){
+        Product findCheapestProduct=merchantStockService.findCheapestProduct(categoryId);
+
+        if(findCheapestProduct != null){
+            return ResponseEntity.status(200).body(findCheapestProduct);
+        }return ResponseEntity.status(400).body(new ApiResponse("No available products found in this category"));
     }
 }
