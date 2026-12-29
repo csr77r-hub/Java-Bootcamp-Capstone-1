@@ -19,48 +19,48 @@ public class MerchantStockService {
         return merchantStocks;
     }
 
-    public boolean addMerchantStock(MerchantStock merchantStock) {
+    public int addMerchantStock(MerchantStock merchantStock) {
         if (merchantStock.getStock() <= 10) {
-            return false;
+            return 2;
         }
         if (!productService.checkProductById(merchantStock.getProductId())) {
-            return false;
+            return 3;
         }
         if (!merchantService.checkMerchantById(merchantStock.getMerchantId())) {
-            return false;
+            return 4;
         }
         for (int i = 0; i < merchantStocks.size(); i++) {
             if (merchantStocks.get(i).getId().equals(merchantStock.getId())) {
-                return false;
+                return 5;
             }
             if (merchantStocks.get(i).getProductId().equals(merchantStock.getProductId()) && merchantStocks.get(i).getMerchantId().equals(merchantStock.getMerchantId())) {
-                return false;
+                return 6;
             }
         }
         merchantStocks.add(merchantStock);
-        return true;
+        return 1;
     }
 
-    public boolean updateMerchantStock(String id, MerchantStock merchantStock) {
+    public int updateMerchantStock(String id, MerchantStock merchantStock) {
         if (!productService.checkProductById(merchantStock.getProductId())) {
-            return false;
+            return 2;
         }
         if (!merchantService.checkMerchantById(merchantStock.getMerchantId())) {
-            return false;
+            return 3;
         }
         for (int i = 0; i < merchantStocks.size(); i++) {
             if (!merchantStocks.get(i).getId().equals(id) && merchantStocks.get(i).getProductId().equals(merchantStock.getProductId()) && merchantStocks.get(i).getMerchantId().equals(merchantStock.getMerchantId())) {
-                return false;
+                return 4;
             }
         }
         for (int i = 0; i < merchantStocks.size(); i++) {
             if (merchantStocks.get(i).getId().equals(id)) {
                 merchantStock.setId(id);
                 merchantStocks.set(i, merchantStock);
-                return true;
+                return 1;
             }
         }
-        return false;
+        return 5;
     }
 
     public boolean deleteMerchantStock(String id) {
@@ -73,24 +73,24 @@ public class MerchantStockService {
         return false;
     }
 
-    public boolean increasingStockOfExistingProduct(String productId, String merchantId, int amount) {
+    public int increasingStockOfExistingProduct(String productId, String merchantId, int amount) {
         if (!(amount > 0)) {
-            return false;
+            return 2;
         }
         if (!productService.checkProductById(productId)) {
-            return false;
+            return 3;
         }
         if (!merchantService.checkMerchantById(merchantId)) {
-            return false;
+            return 4;
         }
         for (int i = 0; i < merchantStocks.size(); i++) {
             if (merchantStocks.get(i).getProductId().equals(productId)
                     && merchantStocks.get(i).getMerchantId().equals(merchantId)) {
                 merchantStocks.get(i).setStock(merchantStocks.get(i).getStock() + amount);
-                return true;
+                return 1;
             }
         }
-        return false;
+        return 5;
     }
 
     public MerchantStock getStockByProductAndMerchant(String productId, String merchantId) {
@@ -103,13 +103,16 @@ public class MerchantStockService {
     }
 
     //Extra endpoint number 1
-    public boolean smartStockDiscount(String productId) {
+    public int smartStockDiscount(String productId) {
         Product product = productService.getProductById(productId);
         int totalStock = 0;
         double discount;
 
-        if (product == null||product.isDiscountApplied()) {
-            return false;
+        if (product == null) {
+            return 2;
+        }
+        if (product.isDiscountApplied()) {
+            return 3;
         }
         for (int i = 0; i < merchantStocks.size(); i++) {
             if (merchantStocks.get(i).getProductId().equals(productId)
@@ -126,31 +129,32 @@ public class MerchantStockService {
         } else if (totalStock >= 50) {
             discount = 10;
         } else {
-            return false;
+            return 4;
         }
 
         product.setPrice(product.getPrice() - (product.getPrice() * discount / 100));
         product.setDiscountApplied(true);
-        return true;
+        return 1;
     }
 
     //Extra endpoint number 5
-    public Product findCheapestProduct(String categoryId){
+    public Product findCheapestProduct(String categoryId) {
 
-        Product cheapestProduct=null;
+        Product cheapestProduct = null;
 
-        for(int i=0;i<merchantStocks.size();i++){
-            Product product=productService.getProductById(merchantStocks.get(i).getProductId());
+        for (int i = 0; i < merchantStocks.size(); i++) {
+            Product product = productService.getProductById(merchantStocks.get(i).getProductId());
 
-            if(product != null && product.getCategoryId().equals(categoryId)
-                && merchantStocks.get(i).getStock()>0
-                && merchantService.checkMerchantById(merchantStocks.get(i).getMerchantId())){
+            if (product != null && product.getCategoryId().equals(categoryId)
+                    && merchantStocks.get(i).getStock() > 0
+                    && merchantService.checkMerchantById(merchantStocks.get(i).getMerchantId())) {
 
-              if(cheapestProduct == null || product.getPrice()<cheapestProduct.getPrice()){
-                  cheapestProduct=product;
-              }
+                if (cheapestProduct == null || product.getPrice() < cheapestProduct.getPrice()) {
+                    cheapestProduct = product;
+                }
             }
-        }return cheapestProduct;
+        }
+        return cheapestProduct;
     }
 
 }

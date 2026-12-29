@@ -27,27 +27,34 @@ public class ProductController {
     public ResponseEntity<?> addProduct(@RequestBody @Valid Product product, Errors errors) {
         if (errors.hasErrors()) {
             String message = errors.getFieldError().getDefaultMessage();
-            return ResponseEntity.status(400).body(message);
+            return ResponseEntity.status(400).body(new ApiResponse(message));
         }
-        boolean added=productService.addProduct(product);
-        if(added){
-            return ResponseEntity.status(200).body(new ApiResponse("Product added"));
+        int added=productService.addProduct(product);
+        if(added==2){
+            return ResponseEntity.status(400).body(new ApiResponse("Category not found"));
         }
-        return ResponseEntity.status(400).body(new ApiResponse("Product ID already exists or Category id not found"));
+        if(added==3){
+            return ResponseEntity.status(400).body(new ApiResponse("Product ID already exists"));
+        }
+        return ResponseEntity.status(200).body(new ApiResponse("Product added"));
     }
 
     @PutMapping("/update/{id}")
     public ResponseEntity<?> updateProduct(@PathVariable String id, @RequestBody @Valid Product product,Errors errors) {
         if (errors.hasErrors()) {
             String message = errors.getFieldError().getDefaultMessage();
-            return ResponseEntity.status(400).body(message);
+            return ResponseEntity.status(400).body(new ApiResponse(message));
         }
 
-        boolean update = productService.updateProduct(id, product);
-        if (update) {
-            return ResponseEntity.status(200).body(new ApiResponse("Product updated"));
+        int update = productService.updateProduct(id, product);
+
+        if(update==2){
+            return ResponseEntity.status(400).body(new ApiResponse("Category not found"));
         }
-        return ResponseEntity.status(400).body(new ApiResponse("Product or Category id not found"));
+        if(update==3){
+            return ResponseEntity.status(400).body(new ApiResponse("Product not found"));
+        }
+        return ResponseEntity.status(200).body(new ApiResponse("Product updated"));
     }
 
     @DeleteMapping("/delete/{id}")
@@ -56,8 +63,6 @@ public class ProductController {
         if (delete) {
             return ResponseEntity.status(200).body(new ApiResponse("Product deleted"));
         }
-        return ResponseEntity.status(400).body(new ApiResponse("Not Found"));
+        return ResponseEntity.status(400).body(new ApiResponse("Product Not Found"));
     }
-
-
 }

@@ -27,7 +27,7 @@ public class CategoryController {
     public ResponseEntity<?> addCategory(@RequestBody @Valid Category category, Errors errors) {
         if (errors.hasErrors()) {
             String message = errors.getFieldError().getDefaultMessage();
-            return ResponseEntity.status(400).body(message);
+            return ResponseEntity.status(400).body(new ApiResponse(message));
         }
         boolean added=categoryService.addCategory(category);
 
@@ -41,7 +41,7 @@ public class CategoryController {
     public ResponseEntity<?> updateCategory(@PathVariable String id, @RequestBody @Valid Category category,Errors errors) {
         if (errors.hasErrors()) {
             String message = errors.getFieldError().getDefaultMessage();
-            return ResponseEntity.status(400).body(message);
+            return ResponseEntity.status(400).body(new ApiResponse(message));
         }
 
         boolean update = categoryService.updateCategory(id, category);

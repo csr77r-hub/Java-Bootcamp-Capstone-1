@@ -16,33 +16,33 @@ public class ProductService {
         return products;
     }
 
-    public boolean addProduct(Product product) {
+    public int addProduct(Product product) {
         if (!categoryService.checkCategoryById(product.getCategoryId())) {
-            return false;
+            return 2;
         }
         for (int i = 0; i < products.size(); i++) {
             if (products.get(i).getId().equals(product.getId())) {
-                return false;
+                return 3;
             }
         }
         product.setDiscountApplied(false);
         products.add(product);
-        return true;
+        return 1;
     }
 
-    public boolean updateProduct(String id, Product product) {
+    public int updateProduct(String id, Product product) {
         if (!categoryService.checkCategoryById(product.getCategoryId())) {
-            return false;
+            return 2;
         }
         for (int i = 0; i < products.size(); i++) {
             if (products.get(i).getId().equals(id)) {
                 product.setId(id);
                 product.setDiscountApplied(products.get(i).isDiscountApplied());
                 products.set(i, product);
-                return true;
+                return 1;
             }
         }
-        return false;
+        return 3;
     }
 
     public boolean deleteProduct(String id) {
@@ -72,6 +72,5 @@ public class ProductService {
         }
         return null;
     }
-
 }
 

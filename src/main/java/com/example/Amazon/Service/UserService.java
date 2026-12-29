@@ -63,40 +63,40 @@ public class UserService {
         return null;
     }
 
-    public boolean buyProduct(String userId, String productId, String merchantId) {
+    public int buyProduct(String userId, String productId, String merchantId) {
         User user = getUserById(userId);
         Product product = productService.getProductById(productId);
         MerchantStock merchantStock = merchantStockService.getStockByProductAndMerchant(productId, merchantId);
 
         if (user == null) {
-            return false;
+            return 2;
         }
         if (product == null) {
-            return false;
+            return 3;
         }
         if (!merchantService.checkMerchantById(merchantId)) {
-            return false;
+            return 4;
         }
         if (merchantStock == null) {
-            return false;
+            return 5;
         }
         if (merchantStock.getStock() <= 0) {
-            return false;
+            return 6;
         }
         if (user.getBalance() < product.getPrice()) {
-            return false;
+            return 7;
         }
         user.setBalance(user.getBalance() - product.getPrice());
         merchantStock.setStock(merchantStock.getStock() - 1);
-        return true;
+        return 1;
     }
 
 
     //Extra endpoint number 2
-    public boolean rechargeBalance(String userId, double amount) {
+    public int rechargeBalance(String userId, double amount) {
         double bonus=0;
         if(amount<=0||!Double.isFinite(amount)){
-            return false;
+            return 2;
         }
 
         for (int i = 0; i < users.size(); i++) {
@@ -107,10 +107,10 @@ public class UserService {
                     bonus=amount*0.10;
                 }
                 users.get(i).setBalance(users.get(i).getBalance() + amount+bonus);
-                return true;
+                return 1;
             }
         }
-        return false;
+        return 3;
     }
 
     //Extra endpoint number 3
@@ -119,9 +119,20 @@ public class UserService {
         Product product = productService.getProductById(productId);
         MerchantStock merchantStock = merchantStockService.getStockByProductAndMerchant(productId, merchantId);
 
-        if (user == null || product == null || merchantStock == null ||
-                !merchantService.checkMerchantById(merchantId) || quantity <= 0) {
-            return null;
+        if (user == null) {
+            return "User not found";
+        }
+        if (product == null) {
+            return "Product not found";
+        }
+        if (!merchantService.checkMerchantById(merchantId)) {
+            return "Merchant not found";
+        }
+        if (merchantStock == null) {
+            return "Merchant Stock not found";
+        }
+        if (quantity <= 0) {
+            return "Invalid quantity";
         }
 
         double totalPrice = product.getPrice()*quantity;
@@ -149,16 +160,20 @@ public class UserService {
     public String smartBudgetShopping(String userId,String categoryId,double budget){
         User user=getUserById(userId);
 
-        if(user == null || budget<=0||!Double.isFinite(budget)){
-            return null;
+        if(user == null ){
+            return "User not found";
+        }
+
+        if(budget<=0 || !Double.isFinite(budget)){
+            return "Invalid budget";
         }
 
         if(budget>user.getBalance()){
-            return null;
+            return "Insufficient balance";
         }
 
         if(!categoryService.checkCategoryById(categoryId)){
-            return null;
+            return "Category not found";
         }
 
         ArrayList<Product> products=productService.getProduct();
@@ -185,7 +200,7 @@ public class UserService {
             }
         }
         if(suggestedProducts.isEmpty()){
-            return "No available products within your budget";
+            return "No available products";
         }
         double remainingBudget=budget-totalPrice;
 

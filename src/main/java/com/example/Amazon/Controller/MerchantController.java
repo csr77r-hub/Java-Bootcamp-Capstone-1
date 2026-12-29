@@ -28,7 +28,7 @@ public class MerchantController {
     public ResponseEntity<?> addMerchant(@RequestBody @Valid Merchant merchant, Errors errors) {
         if (errors.hasErrors()) {
             String message = errors.getFieldError().getDefaultMessage();
-            return ResponseEntity.status(400).body(message);
+            return ResponseEntity.status(400).body(new ApiResponse(message));
         }
         boolean added=merchantService.addMerchant(merchant);
 
@@ -42,7 +42,7 @@ public class MerchantController {
     public ResponseEntity<?> updateMerchant(@PathVariable String id, @RequestBody @Valid Merchant merchant, Errors errors) {
         if (errors.hasErrors()) {
             String message = errors.getFieldError().getDefaultMessage();
-            return ResponseEntity.status(400).body(message);
+            return ResponseEntity.status(400).body(new ApiResponse(message));
         }
 
         boolean update = merchantService.updateMerchant(id, merchant);
